@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision / Examen Blanc - Correction Automatique</title>
+<style>
+    body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);padding:20px;color:#333}
+    .container{max-width:900px;margin:0 auto;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+    .header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:20px;text-align:center}
+    .header h1{margin:0;font-size:28px}.student-info{padding:15px;background:#f8f9fa;border-bottom:1px solid #ddd}
+    .student-info input{width:100%;padding:10px;border:1px solid #ccc;border-radius:5px;margin-top:5px}
+    .accents{background:#fff3cd;padding:10px 15px;border-bottom:2px solid #ffc107;font-size:14px;position:sticky;top:0;z-index:100;}
+    .accent-btn{background:#fff;border:1px solid #ffc107;padding:5px 10px;margin:2px;cursor:pointer;border-radius:3px;font-weight:bold;}
+    .accent-btn:hover{background:#ffc107}
+    .content{padding:20px}
+    .section{background:#f8f9fa;padding:20px;margin-bottom:30px;border-radius:8px;border-left:5px solid #667eea}
+    .section-title{color:#667eea;font-size:18px;font-weight:bold;border-bottom:2px solid #667eea;padding-bottom:5px;margin-bottom:10px}
+    .instructions{background:#eef2ff;padding:8px;font-style:italic;font-size:13px;border-radius:4px;margin-bottom:15px}
+    .question{background:#fff;padding:12px;margin:10px 0;border-radius:6px;border:1px solid #eee; transition:all 0.3s;}
+    .question label{display:block;margin-bottom:5px;color:#444}.points{color:#d32f2f;font-weight:bold;float:right;font-size:12px}
+    input[type=text],textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px}
+    textarea{min-height:80px;resize:vertical}
+    
+    /* GRADING STYLES */
+    .btn{display:block;width:100%;padding:15px;background:#667eea;color:#fff;border:none;font-size:18px;cursor:pointer;border-radius:8px;margin-top:20px}
+    .btn:hover{background:#5a67d8} .btn:disabled{background:#ccc;cursor:not-allowed;}
+    #scoreDisplay{display:none;padding:20px;background:#d4edda;color:#155724;text-align:center;margin-bottom:20px;border-radius:8px;border: 1px solid #c3e6cb;}
+    .correct-input { border: 2px solid #28a745 !important; background-color: #e8f5e9; }
+    .incorrect-input { border: 2px solid #dc3545 !important; background-color: #f8d7da; }
+    .feedback { display: none; margin-top: 10px; padding: 10px; border-radius: 5px; font-size: 0.9em; }
+    .feedback-correct { background-color: #d4edda; color: #155724; }
+    .feedback-error { background-color: #f8d7da; color: #721c24; }
+    .feedback-model { background-color: #cce5ff; color: #004085; border: 1px solid #b8daff; }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🇫🇷 Révision / Examen Blanc</h1>
+        <p>University of California, Riverside • Automne 2025</p>
+        <p><strong>Total: 100 Points</strong></p>
+    </div>
+    <div class="student-info">
+        <label><strong>NOM:</strong></label>
+        <input type="text" id="studentName" placeholder="Entrez votre nom...">
+    </div>
+    <div class="accents">
+        Accents (Click to insert): 
+        <button class="accent-btn" onclick="add('à')">à</button><button class="accent-btn" onclick="add('â')">â</button>
+        <button class="accent-btn" onclick="add('ç')">ç</button><button class="accent-btn" onclick="add('é')">é</button>
+        <button class="accent-btn" onclick="add('è')">è</button><button class="accent-btn" onclick="add('ê')">ê</button>
+        <button class="accent-btn" onclick="add('ë')">ë</button><button class="accent-btn" onclick="add('î')">î</button>
+        <button class="accent-btn" onclick="add('ï')">ï</button><button class="accent-btn" onclick="add('ô')">ô</button>
+        <button class="accent-btn" onclick="add('ù')">ù</button><button class="accent-btn" onclick="add('û')">û</button>
+    </div>
+    <div class="content">
+        <div id="scoreDisplay"></div>
+
+        <div class="section">
+            <div class="section-title">I. Verbes FAIRE et Réfléchis (20 pts)</div>
+            <p class="instructions">Conjugate in the present tense.</p>
+            
+            <div style="font-weight:bold;margin-top:10px;">A. FAIRE (8 pts)</div>
+            <div class="question" id="d1"><label>1. En hiver, il <input type="text" style="width:100px;display:inline" id="q1"> froid. <span class="points">(2 pts)</span></label><div class="feedback" id="f1"></div></div>
+            <div class="question" id="d2"><label>2. Nous <input type="text" style="width:100px;display:inline" id="q2"> du vélo. <span class="points">(2 pts)</span></label><div class="feedback" id="f2"></div></div>
+            <div class="question" id="d3"><label>3. Qu'est-ce que vous <input type="text" style="width:100px;display:inline" id="q3"> comme sport. <span class="points">(2 pts)</span></label><div class="feedback" id="f3"></div></div>
+            <div class="question" id="d4"><label>4. Je <input type="text" style="width:100px;display:inline" id="q4"> une promenade. <span class="points">(2 pts)</span></label><div class="feedback" id="f4"></div></div>
+
+            <div style="font-weight:bold;margin-top:10px;">B. Réfléchis (12 pts)</div>
+            <div class="question" id="d5"><label>5. Je <input type="text" style="width:120px;display:inline" id="q5"> (se réveiller). <span class="points">(2 pts)</span></label><div class="feedback" id="f5"></div></div>
+            <div class="question" id="d6"><label>6. Tu <input type="text" style="width:120px;display:inline" id="q6"> (se lever) tôt? <span class="points">(2 pts)</span></label><div class="feedback" id="f6"></div></div>
+            <div class="question" id="d7"><label>7. Elle <input type="text" style="width:120px;display:inline" id="q7"> (se doucher). <span class="points">(2 pts)</span></label><div class="feedback" id="f7"></div></div>
+            <div class="question" id="d8"><label>8. Marc <input type="text" style="width:120px;display:inline" id="q8"> (se raser). <span class="points">(2 pts)</span></label><div class="feedback" id="f8"></div></div>
+            <div class="question" id="d9"><label>9. Ils <input type="text" style="width:120px;display:inline" id="q9"> (se dépêcher). <span class="points">(2 pts)</span></label><div class="feedback" id="f9"></div></div>
+            <div class="question" id="d10"><label>10. Vous <input type="text" style="width:120px;display:inline" id="q10"> (se coucher). <span class="points">(2 pts)</span></label><div class="feedback" id="f10"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">II. Vocabulaire (20 pts)</div>
+            <p class="instructions">Answer with the specific room, weather condition, or place.</p>
+            <div style="font-weight:bold;margin-top:10px;">A. La Maison (8 pts)</div>
+            <div class="question" id="d11"><label>1. Dans quelle pièce dormez-vous? <span class="points">(2 pts)</span></label><input type="text" id="q11"><div class="feedback" id="f11"></div></div>
+            <div class="question" id="d12"><label>2. Où prépare-t-on le dîner? <span class="points">(2 pts)</span></label><input type="text" id="q12"><div class="feedback" id="f12"></div></div>
+            <div class="question" id="d13"><label>3. Où regarde-t-on la télé? <span class="points">(2 pts)</span></label><input type="text" id="q13"><div class="feedback" id="f13"></div></div>
+            <div class="question" id="d14"><label>4. Où se douche-t-on? <span class="points">(2 pts)</span></label><input type="text" id="q14"><div class="feedback" id="f14"></div></div>
+            
+            <div style="font-weight:bold;margin-top:10px;">B. Saisons/Temps (6 pts)</div>
+            <div class="question" id="d15"><label>5. Quelle est votre saison préférée? <span class="points">(2 pts)</span></label><input type="text" id="q15"><div class="feedback" id="f15"></div></div>
+            <div class="question" id="d16"><label>6. Quand est-ce qu'il neige? <span class="points">(2 pts)</span></label><input type="text" id="q16"><div class="feedback" id="f16"></div></div>
+            <div class="question" id="d17"><label>7. Quel temps fait-il en été? <span class="points">(2 pts)</span></label><input type="text" id="q17"><div class="feedback" id="f17"></div></div>
+
+            <div style="font-weight:bold;margin-top:10px;">C. La Ville (6 pts)</div>
+            <div class="question" id="d18"><label>8. Où achetez-vous du pain? <span class="points">(2 pts)</span></label><input type="text" id="q18"><div class="feedback" id="f18"></div></div>
+            <div class="question" id="d19"><label>9. Où allez-vous pour lire et emprunter des livres? <span class="points">(2 pts)</span></label><input type="text" id="q19"><div class="feedback" id="f19"></div></div>
+            <div class="question" id="d20"><label>10. Où arrivent les trains? <span class="points">(2 pts)</span></label><input type="text" id="q20"><div class="feedback" id="f20"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">III. Questions et La Ville (10 pts)</div>
+            <p class="instructions">Use: Où, Quand, Comment, Pourquoi, Qui, or a specific place.</p>
+            <div class="question" id="d21"><label>1. Q: ________ vas-tu pour les timbres? R: À la poste. <span class="points">(2 pts)</span></label><input type="text" id="q21"><div class="feedback" id="f21"></div></div>
+            <div class="question" id="d22"><label>2. Q: ________ vas-tu à l'université? R: En bus. <span class="points">(2 pts)</span></label><input type="text" id="q22"><div class="feedback" id="f22"></div></div>
+            <div class="question" id="d23"><label>3. Q: Où achètes-tu des médicaments? R: À la ________. <span class="points">(2 pts)</span></label><input type="text" id="q23"><div class="feedback" id="f23"></div></div>
+            <div class="question" id="d24"><label>4. Q: ________ étudies-tu? R: Parce que j'aime ça. <span class="points">(2 pts)</span></label><input type="text" id="q24"><div class="feedback" id="f24"></div></div>
+            <div class="question" id="d25"><label>5. Q: Avec ________ sors-tu? R: Avec mes amis. <span class="points">(2 pts)</span></label><input type="text" id="q25"><div class="feedback" id="f25"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">IV. Verbes Modaux et Irréguliers (20 pts)</div>
+            <p class="instructions">Conjugate the verb indicated in the present tense.</p>
+            <div class="question" id="d26"><label>1. Je <input type="text" style="width:120px;display:inline" id="q26"> (SAVOIR) parler français. <span class="points">(2 pts)</span></label><div class="feedback" id="f26"></div></div>
+            <div class="question" id="d27"><label>2. Tu <input type="text" style="width:120px;display:inline" id="q27"> (VOULOIR) sortir? <span class="points">(2 pts)</span></label><div class="feedback" id="f27"></div></div>
+            <div class="question" id="d28"><label>3. Elle ne <input type="text" style="width:120px;display:inline" id="q28"> (POUVOIR) pas venir. <span class="points">(2 pts)</span></label><div class="feedback" id="f28"></div></div>
+            <div class="question" id="d29"><label>4. Vous <input type="text" style="width:120px;display:inline" id="q29"> (SAVOIR) nager? <span class="points">(2 pts)</span></label><div class="feedback" id="f29"></div></div>
+            <div class="question" id="d30"><label>5. Nous <input type="text" style="width:120px;display:inline" id="q30"> (DEVOIR) étudier. <span class="points">(2 pts)</span></label><div class="feedback" id="f30"></div></div>
+            <div class="question" id="d31"><label>6. Ils <input type="text" style="width:120px;display:inline" id="q31"> (VOULOIR) manger. <span class="points">(2 pts)</span></label><div class="feedback" id="f31"></div></div>
+            <div class="question" id="d32"><label>7. Je <input type="text" style="width:120px;display:inline" id="q32"> (COURIR) vite. <span class="points">(2 pts)</span></label><div class="feedback" id="f32"></div></div>
+            <div class="question" id="d33"><label>8. Nous <input type="text" style="width:120px;display:inline" id="q33"> (PARTIR) demain. <span class="points">(2 pts)</span></label><div class="feedback" id="f33"></div></div>
+            <div class="question" id="d34"><label>9. Tu <input type="text" style="width:120px;display:inline" id="q34"> (DORMIR) bien? <span class="points">(2 pts)</span></label><div class="feedback" id="f34"></div></div>
+            <div class="question" id="d35"><label>10. Elles <input type="text" style="width:120px;display:inline" id="q35"> (SORTIR) ce soir. <span class="points">(2 pts)</span></label><div class="feedback" id="f35"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">V. Questions Personnelles (15 pts)</div>
+            <p class="instructions">Self-Evaluation: Compare your answer with the models provided after clicking submit.</p>
+            <div class="question"><label>1. Décrivez votre routine du matin. <span class="points">(5 pts)</span></label><textarea id="q36" placeholder="Le matin, je..."></textarea><div class="feedback feedback-model" id="f36"></div></div>
+            <div class="question"><label>2. Qu'est-ce que vous faites le week-end? <span class="points">(5 pts)</span></label><textarea id="q37" placeholder="Le week-end..."></textarea><div class="feedback feedback-model" id="f37"></div></div>
+            <div class="question"><label>3. Où allez-vous pour les vacances? <span class="points">(5 pts)</span></label><textarea id="q38" placeholder="Je vais..."></textarea><div class="feedback feedback-model" id="f38"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">VI. Composition (15 pts)</div>
+            <p class="instructions">Write 10-15 sentences on: <strong>Ma vie d'étudiant(e) à UCR</strong>.</p>
+            <div class="question"><textarea id="q39" placeholder="Je m'appelle..." style="min-height:200px"></textarea><div class="feedback feedback-model" id="f39"></div></div>
+        </div>
+
+        <button id="submitBtn" class="btn" onclick="submitExam()">✓ Soumettre et Corriger</button>
+    </div>
+</div>
+<script>
+let cur=null;
+document.querySelectorAll('input,textarea').forEach(el=>{el.addEventListener('focus',function(){cur=this})});
+function add(c){if(cur){let s=cur.selectionStart,e=cur.selectionEnd,v=cur.value;cur.value=v.substring(0,s)+c+v.substring(e);cur.focus();cur.selectionStart=cur.selectionEnd=s+1}}
+
+const answerKey = {
+    // Faire
+    q1: { ans: ["fait"], expl: "With weather 'il', use 'faire'. 'Il fait froid'." },
+    q2: { ans: ["faisons"], expl: "'Nous' form of faire is irregular: nous faisons." },
+    q3: { ans: ["faites"], expl: "'Vous' form: vous faites (not faisez)." },
+    q4: { ans: ["fais"], expl: "'Je' form: je fais." },
+    // Reflexive
+    q5: { ans: ["me réveille"], expl: "Je + se réveiller = Je me réveille." },
+    q6: { ans: ["te lèves"], expl: "Tu + se lever = Tu te lèves (e -> è)." },
+    q7: { ans: ["se douche"], expl: "Elle + se doucher = Elle se douche." },
+    q8: { ans: ["se rase"], expl: "Marc (Il) + se raser = Il se rase." },
+    q9: { ans: ["se dépêchent"], expl: "Ils + se dépêcher = Ils se dépêchent." },
+    q10: { ans: ["vous couchez"], expl: "Vous + se coucher = Vous vous couchez." },
+    // Vocab
+    q11: { ans: ["chambre", "la chambre", "ma chambre", "dans la chambre"], expl: "Sleep in 'la chambre'." },
+    q12: { ans: ["cuisine", "la cuisine", "dans la cuisine"], expl: "Cook in 'la cuisine'." },
+    q13: { ans: ["salon", "le salon", "dans le salon", "séjour"], expl: "TV in 'le salon'." },
+    q14: { ans: ["salle de bain", "la salle de bain", "salle de bains"], expl: "Shower in 'la salle de bain'." },
+    q15: { ans: ["été", "l'été", "hiver", "l'hiver", "automne", "l'automne", "printemps", "le printemps"], expl: "Any season (e.g., l'été)." },
+    q16: { ans: ["en hiver", "hiver", "l'hiver"], expl: "It snows in winter (en hiver)." },
+    q17: { ans: ["il fait chaud", "chaud", "il fait beau", "beau"], expl: "Summer: Il fait chaud (hot) or beau (nice)." },
+    q18: { ans: ["boulangerie", "la boulangerie", "à la boulangerie"], expl: "Bread at 'la boulangerie'." },
+    q19: { ans: ["bibliothèque", "la bibliothèque", "à la bibliothèque"], expl: "Books at 'la bibliothèque'." },
+    q20: { ans: ["gare", "la gare", "à la gare"], expl: "Trains at 'la gare'." },
+    // Questions
+    q21: { ans: ["où"], expl: "Place (la poste) -> 'Où'." },
+    q22: { ans: ["comment"], expl: "Transport (en bus) -> 'Comment'." },
+    q23: { ans: ["pharmacie"], expl: "Meds at 'la pharmacie'." },
+    q24: { ans: ["pourquoi"], expl: "'Parce que' -> 'Pourquoi'." },
+    q25: { ans: ["qui"], expl: "People -> 'Qui'." },
+    // Modals
+    q26: { ans: ["sais"], expl: "Je + Savoir = Je sais." },
+    q27: { ans: ["veux"], expl: "Tu + Vouloir = Tu veux." },
+    q28: { ans: ["peut"], expl: "Elle + Pouvoir = Elle peut." },
+    q29: { ans: ["savez"], expl: "Vous + Savoir = Vous savez." },
+    q30: { ans: ["devons"], expl: "Nous + Devoir = Nous devons." },
+    q31: { ans: ["veulent"], expl: "Ils + Vouloir = Ils veulent." },
+    q32: { ans: ["cours"], expl: "Je + Courir = Je cours." },
+    q33: { ans: ["partons"], expl: "Nous + Partir = Nous partons." },
+    q34: { ans: ["dors"], expl: "Tu + Dormir = Tu dors." },
+    q35: { ans: ["sortent"], expl: "Elles + Sortir = Elles sortent." }
+};
+
+const essayFeedback = {
+    q36: "<strong>Check:</strong> Used reflexive verbs? (Je me réveille). Used 'puis' or 'ensuite'?",
+    q37: "<strong>Check:</strong> Used leisure verbs? (Je fais du sport, je sors, je dors).",
+    q38: "<strong>Check:</strong> Used immediate future (je vais aller)? Correct prepositions (en France, à Paris)?",
+    q39: "<strong>Checklist:</strong><br>1. Intro self?<br>2. Uni vocab (cours, bibliothèque)?<br>3. Adjectives agree?<br>4. Irregular verbs?"
+};
+
+function submitExam(){
+    let n = document.getElementById('studentName').value;
+    if(!n){alert('Entrez votre nom!'); return;}
+    let score = 0;
+    
+    for (let i = 1; i <= 35; i++) {
+        let qId = 'q' + i;
+        let fId = 'f' + i;
+        let userVal = document.getElementById(qId).value.trim().toLowerCase();
+        let keyData = answerKey[qId];
+        let feedbackEl = document.getElementById(fId);
+        let inputEl = document.getElementById(qId);
+        inputEl.classList.remove('correct-input', 'incorrect-input');
+        
+        if (keyData.ans.includes(userVal)) {
+            score += 2; 
+            inputEl.classList.add('correct-input');
+            feedbackEl.className = "feedback feedback-correct";
+            feedbackEl.innerHTML = "<strong>Correct!</strong> " + keyData.expl;
+        } else {
+            inputEl.classList.add('incorrect-input');
+            feedbackEl.className = "feedback feedback-error";
+            feedbackEl.innerHTML = `<strong>Incorrect.</strong> Ans: <em>${keyData.ans[0]}</em>. ${keyData.expl}`;
+        }
+        feedbackEl.style.display = 'block';
+    }
+
+    for (let i = 36; i <= 39; i++) {
+        let f = document.getElementById('f' + i);
+        f.innerHTML = essayFeedback['q'+i];
+        f.style.display = 'block';
+    }
+
+    let display = document.getElementById('scoreDisplay');
+    display.innerHTML = `<h2>Examen Terminé</h2><p><strong>Nom:</strong> ${n}</p><p><strong>Score (Objective):</strong> ${score} / 70</p><p><em>Self-correct essays below.</em></p>`;
+    display.style.display = 'block';
+    document.getElementById('submitBtn').disabled = true;
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
